@@ -3,16 +3,27 @@ import { ref, computed } from 'vue'
 import { login as apiLogin, register as apiRegister, logout as apiLogout } from '@/api/auth'
 
 export const useAuthStore = defineStore('auth', () => {
-  const token = ref(localStorage.getItem('token') || '')
-  const user = ref(JSON.parse(localStorage.getItem('user') || 'null'))
+  // Safely parse user from localStorage
+  const getStoredUser = () => {
+    const stored = localStorage.getItem('user')
+    if (!stored || stored === 'undefined' || stored === 'null') return null
+    try {
+      return JSON.parse(stored)
+    } catch {
+      return null
+    }
+  }
+
+  const token = ref(localStorage.getItem('access_token') || '')
+  const user = ref(getStoredUser())
 
   const isAuthenticated = computed(() => !!token.value)
 
   async function login(credentials) {
     const response = await apiLogin(credentials)
-    token.value = response.data.token
-    user.value = response.data.user
-    localStorage.setItem('token', token.value)
+    token.value = response.data.access_token
+    user.value = { username: credentials.username }
+    localStorage.setItem('access_token', token.value)
     localStorage.setItem('user', JSON.stringify(user.value))
     return response
   }
@@ -28,7 +39,7 @@ export const useAuthStore = defineStore('auth', () => {
     } finally {
       token.value = ''
       user.value = null
-      localStorage.removeItem('token')
+      localStorage.removeItem('access_token')
       localStorage.removeItem('user')
     }
   }
@@ -36,7 +47,7 @@ export const useAuthStore = defineStore('auth', () => {
   function setAuth(authToken, authUser) {
     token.value = authToken
     user.value = authUser
-    localStorage.setItem('token', authToken)
+    localStorage.setItem('access_token', authToken)
     localStorage.setItem('user', JSON.stringify(authUser))
   }
 

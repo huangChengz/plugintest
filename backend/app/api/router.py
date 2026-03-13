@@ -1,6 +1,21 @@
 from fastapi import APIRouter
-from app.api import auth, users
+from app.api import auth, users, projects, species, organizations, scenes, equipment, data, ai_models, rd_projects, custom_software, reviews, content, references, llm_configs, export, budget
 
 api_router = APIRouter()
 api_router.include_router(auth.router, prefix="/auth", tags=["认证"])
 api_router.include_router(users.router, prefix="/users", tags=["用户管理"])
+api_router.include_router(projects.router, prefix="/projects", tags=["项目管理"])
+api_router.include_router(species.router, prefix="/species", tags=["育种种类"])
+api_router.include_router(organizations.router, prefix="/organizations", tags=["组织单位"])
+api_router.include_router(scenes.router, prefix="/scenes", tags=["场景管理"])
+api_router.include_router(equipment.router, prefix="/equipment", tags=["设备管理"])
+api_router.include_router(data.router, prefix="/data", tags=["数据管理"])
+api_router.include_router(ai_models.router, prefix="/ai-models", tags=["AI模型"])
+api_router.include_router(rd_projects.router, prefix="/rd-projects", tags=["研发项目"])
+api_router.include_router(custom_software.router, prefix="/custom-software", tags=["定制软件"])
+api_router.include_router(reviews.router, prefix="/reviews", tags=["审核管理"])
+api_router.include_router(content.router, prefix="/content", tags=["内容版本"])
+api_router.include_router(references.router, prefix="/references", tags=["引用管理"])
+api_router.include_router(llm_configs.router, prefix="/llm-configs", tags=["LLM配置"])
+api_router.include_router(export.router, prefix="", tags=["文档导出"])
+api_router.include_router(budget.router, prefix="", tags=["预算管理"])

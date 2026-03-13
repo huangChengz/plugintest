@@ -16,3 +16,9 @@ class Organization(Base, UUIDMixin, TimestampMixin):
     # Relationships
     users = relationship("User", back_populates="organization")
     projects = relationship("Project", back_populates="organization")
+    scenes = relationship("Scene", back_populates="organization")
+    equipment = relationship("Equipment", back_populates="organization")
+    data_records = relationship("Data", back_populates="organization")
+    ai_models = relationship("AIModel", back_populates="organization")
+    rd_projects = relationship("RDProject", back_populates="organization")
+    custom_software = relationship("CustomSoftware", back_populates="organization")
